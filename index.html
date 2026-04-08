@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PEA SHE Safety Dashboard</title>
+    <title>PEA SHE Safety Dashboard 2026</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
@@ -81,15 +81,15 @@
         <!-- Top Bar -->
         <header class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
             <div>
-                <h1 class="text-2xl font-bold text-gray-800">แผนงาน คปอ. ประจำปี 2569</h1>
-                <p class="text-gray-500">ติดตามความคืบหน้าและการดำเนินงานด้านความปลอดภัย</p>
+                <h1 class="text-2xl font-bold text-gray-800">ระบบติดตามแผนงาน คปอ. (Update 2026)</h1>
+                <p class="text-gray-500">รายงานสถานะความปลอดภัยและการดำเนินงานตามแผนงานประจำปี</p>
             </div>
             <div class="flex items-center gap-3">
-                <button onclick="refreshData()" class="flex items-center gap-2 bg-white px-4 py-2 rounded-lg border border-gray-200 hover:bg-gray-50">
+                <button onclick="refreshData()" class="flex items-center gap-2 bg-white px-4 py-2 rounded-lg border border-gray-200 hover:bg-gray-50 transition-all">
                     <i class="fas fa-sync-alt" id="refresh-icon"></i>
                     <span>รีเฟรชข้อมูล</span>
                 </button>
-                <button class="pea-orange text-white px-6 py-2 rounded-lg font-bold shadow-lg hover:opacity-90">
+                <button class="pea-orange text-white px-6 py-2 rounded-lg font-bold shadow-lg hover:opacity-90 transition-all">
                     <i class="fas fa-file-export mr-2"></i>ส่งออกรายงาน
                 </button>
             </div>
@@ -155,13 +155,13 @@
         <!-- Charts Section -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
             <div class="card p-6">
-                <h4 class="font-bold text-gray-700 mb-4">สัดส่วนสถานะแผนงาน</h4>
+                <h4 class="font-bold text-gray-700 mb-4 text-lg border-b pb-2">สัดส่วนสถานะแผนงาน</h4>
                 <div style="height: 300px;">
                     <canvas id="statusChart"></canvas>
                 </div>
             </div>
             <div class="card p-6">
-                <h4 class="font-bold text-gray-700 mb-4">ความคืบหน้ารายเดือน (%)</h4>
+                <h4 class="font-bold text-gray-700 mb-4 text-lg border-b pb-2">ความคืบหน้ารายเดือน (%)</h4>
                 <div style="height: 300px;">
                     <canvas id="progressChart"></canvas>
                 </div>
@@ -171,10 +171,10 @@
         <!-- Data Table Section -->
         <div class="card overflow-hidden">
             <div class="p-6 border-b border-gray-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <h4 class="font-bold text-gray-700">รายละเอียดแผนงาน (เชื่อมต่อข้อมูลจริง)</h4>
+                <h4 class="font-bold text-gray-700">ตารางสรุปกิจกรรมรายเดือน</h4>
                 <div class="relative w-full md:w-64">
                     <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
-                    <input type="text" id="tableSearch" placeholder="ค้นหากิจกรรม..." class="w-full pl-10 pr-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-pea-purple">
+                    <input type="text" id="tableSearch" placeholder="ค้นหาชื่อกิจกรรม..." class="w-full pl-10 pr-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-pea-purple">
                 </div>
             </div>
             <div class="overflow-x-auto">
@@ -192,8 +192,8 @@
                     <tbody id="tableBody" class="divide-y divide-gray-100">
                         <!-- Data rows will be injected here -->
                         <tr>
-                            <td colspan="6" class="px-6 py-10 text-center text-gray-500">
-                                <i class="fas fa-spinner fa-spin mr-2"></i> กำลังโหลดข้อมูลจาก Google Sheet...
+                            <td colspan="6" class="px-6 py-10 text-center text-gray-500 font-medium">
+                                <i class="fas fa-spinner fa-spin mr-2"></i> กำลังโหลดข้อมูล...
                             </td>
                         </tr>
                     </tbody>
@@ -203,10 +203,7 @@
     </main>
 
     <script>
-        // API Configuration (จาก Link ที่ให้มา)
-        // หมายเหตุ: การดึงข้อมูลจาก Google Sheet แบบ Direct ต้องการให้ Sheet นั้น Publish to Web เป็น CSV หรือ JSON
-        // ในที่นี้ผมจะจำลองข้อมูล Mockup ที่ล้อตามโครงสร้างใน Excel คปอ. ของคุณ
-        
+        // Mock Data based on your Excel structure
         let mockData = [
             { id: 1, title: "ประชุม คปอ. ครั้งที่ 1/2569", group: "บริหารจัดการ", date: "ม.ค. 69", status: "Completed", progress: 100 },
             { id: 2, title: "ตรวจความปลอดภัยพื้นที่คลังพัสดุ", group: "ตรวจประเมิน", date: "ก.พ. 69", status: "Completed", progress: 100 },
@@ -233,7 +230,7 @@
                 options: {
                     maintainAspectRatio: false,
                     plugins: {
-                        legend: { position: 'bottom' }
+                        legend: { position: 'bottom', labels: { font: { family: 'Sarabun' } } }
                     },
                     cutout: '70%'
                 }
@@ -264,7 +261,7 @@
                 options: {
                     maintainAspectRatio: false,
                     plugins: {
-                        legend: { position: 'bottom' }
+                        legend: { position: 'bottom', labels: { font: { family: 'Sarabun' } } }
                     },
                     scales: {
                         y: { beginAtZero: true, max: 100 }
@@ -276,6 +273,11 @@
         function renderTable(data) {
             const tbody = document.getElementById('tableBody');
             tbody.innerHTML = '';
+
+            if (data.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="px-6 py-10 text-center text-gray-400 font-medium">ไม่พบข้อมูลที่ค้นหา</td></tr>';
+                return;
+            }
 
             data.forEach(item => {
                 const statusClass = item.status === 'Completed' ? 'bg-green-100 text-green-700' : 
@@ -319,15 +321,11 @@
             const icon = document.getElementById('refresh-icon');
             icon.classList.add('fa-spin');
             
-            // ในการใช้งานจริง จะดึงข้อมูลผ่าน fetch(sheet_api_url)
-            // ตัวอย่าง: https://docs.google.com/spreadsheets/d/1hAOEoxA9fD3HdTMfGXGV2zgc7LxZdzWy/gviz/tq?tqx=out:json
-            
+            // Simulation of data fetching
             setTimeout(() => {
                 icon.classList.remove('fa-spin');
                 renderTable(mockData);
-                // แจ้งเตือนผู้ใช้เบาๆ
-                console.log('Data refreshed from Google Sheet');
-            }, 1000);
+            }, 800);
         }
 
         // Search logic
